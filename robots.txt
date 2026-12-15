@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://seokbeom851106-collab.github.io/pishon/sitemap.xml
