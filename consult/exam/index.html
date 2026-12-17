@@ -17,7 +17,7 @@
 html,body{height:100%;background:#0e0d0c;overflow:hidden;font-family:-apple-system,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;-webkit-tap-highlight-color:transparent}
 .deck{display:flex;height:100vh;height:100svh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .deck::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100vw;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;padding:26px 0 84px}
+.slide{flex:0 0 100vw;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;padding:44px 0 84px}
 .frame{position:relative;aspect-ratio:9/16;height:min(100%,177.78vw);background:#0e0d0c;overflow:hidden}
 .frame img,.frame video{display:block;width:100%;height:100%;object-fit:cover}
 .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .25s}
@@ -27,17 +27,29 @@ html,body{height:100%;background:#0e0d0c;overflow:hidden;font-family:-apple-syst
 .bars i{flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden}
 .bars i.on{background:#ecbc4e}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:8px;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(14,13,12,.9) 30%)}
-.bar a{flex:1;height:48px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;text-decoration:none;letter-spacing:-.01em}
+.bar a{flex:1;height:48px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14.5px;text-decoration:none;letter-spacing:-.02em;white-space:nowrap}
 .bar .tel{background:#fff;color:#141210}
 .bar .kakao{background:#fee500;color:#191600}
-.bar .next{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;flex:0 0 96px}
+.bar .apply{background:#ecbc4e;color:#191408}
+.bar .next{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;flex:0 0 64px;font-size:22px;font-weight:400}
+.toplinks{position:fixed;top:19px;left:14px;right:14px;z-index:5;display:flex;justify-content:space-between;font-size:12.5px}
+.toplinks a{color:#cfc5b8;text-decoration:none;padding:4px 2px}
+.toplinks a b{color:#ecbc4e;font-weight:700}
+.slide.end{flex-direction:column;justify-content:center}
+.slide.end .frame{aspect-ratio:1080/1700;height:auto;width:min(100%,calc((100svh - 236px) * .6353))}
+.slide.end .frame img{object-position:top}
+.endcta{width:min(88vw,400px);display:flex;flex-direction:column;align-items:center;margin-top:12px}
+.endcta .big{width:100%;height:58px;border-radius:999px;background:#ecbc4e;color:#191408;font-weight:800;font-size:20px;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 10px 30px rgba(236,188,78,.25)}
+.endcta .small{color:#cfc5b8;font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:8px 6px 0}
 .hint{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:6;color:#fff;font-size:13px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.2);padding:8px 14px;border-radius:999px;transition:opacity .4s;white-space:nowrap}
 .nav{display:none}
 @media (min-width:800px){
   .slide{padding:46px 0 96px}
   .frame{border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
   .bars{left:50%;transform:translateX(-50%);width:420px;top:18px}
-  .bar{left:50%;transform:translateX(-50%);width:460px;background:none}
+  .toplinks{left:50%;transform:translateX(-50%);width:420px;top:26px}
+  .slide{padding-top:58px}
+  .bar{left:50%;transform:translateX(-50%);width:520px;background:none}
   .nav{display:flex;position:fixed;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font-size:26px;align-items:center;justify-content:center;cursor:pointer;z-index:5}
   .nav.prev{left:calc(50% - 360px)}.nav.next2{right:calc(50% - 360px)}
 }
@@ -45,6 +57,7 @@ html,body{height:100%;background:#0e0d0c;overflow:hidden;font-family:-apple-syst
 </head>
 <body>
 <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="toplinks"><a href="../">‹ 처음 화면</a><a href="../hobby/">취미반 보기 <b>›</b></a></div>
 <main class="deck" id="deck">
 <section class="slide"><div class="frame"><img src="s01.jpg" alt="" width="1080" height="1920"></div></section>
 <section class="slide"><div class="frame"><img src="s02.jpg" alt="" width="1080" height="1920"></div></section>
@@ -60,14 +73,15 @@ html,body{height:100%;background:#0e0d0c;overflow:hidden;font-family:-apple-syst
 <section class="slide"><div class="frame"><img src="s12.jpg" alt="" width="1080" height="1920" loading="lazy"></div></section>
 <section class="slide"><div class="frame"><video src="pishon-exam.mp4" poster="poster.jpg" muted playsinline preload="metadata"></video><div class="play"><span>▶</span></div></div></section>
 <section class="slide"><div class="frame"><img src="s14.jpg" alt="" width="1080" height="1920" loading="lazy"></div></section>
-<section class="slide"><div class="frame"><img src="s15.jpg" alt="" width="1080" height="1920" loading="lazy"></div></section>
+<section class="slide end"><div class="frame"><img src="s15.jpg" alt="" width="1080" height="1920" loading="lazy"></div><div class="endcta"><a class="big" href="https://script.google.com/macros/s/AKfycbwQUGNAk4D5ia4QApLrVmGbPJyJrNbkK40S9OKDScsXB0gZ4_0bMNwlaB_m53jBCLU0/exec">수강신청하기</a><a class="small" href="../hobby/">취미반도 보기 ›</a></div></section>
 </main>
 <button class="nav prev" aria-label="이전">‹</button><button class="nav next2" aria-label="다음">›</button>
 <div class="hint" id="hint">옆으로 넘겨 보세요 →</div>
 <nav class="bar">
   <a class="tel" href="tel:0537167123">전화 상담</a>
   <a class="kakao" href="https://pf.kakao.com/_FtxksG">카톡 상담</a>
-  <a class="next" href="#" id="nextBtn">다음 ›</a>
+  <a class="apply" href="https://script.google.com/macros/s/AKfycbwQUGNAk4D5ia4QApLrVmGbPJyJrNbkK40S9OKDScsXB0gZ4_0bMNwlaB_m53jBCLU0/exec">수강신청</a>
+  <a class="next" href="#" id="nextBtn">›</a>
 </nav>
 <script>
 const deck=document.getElementById('deck'),slides=[...deck.children],bars=[...document.querySelectorAll('.bars i')];
@@ -75,7 +89,7 @@ let cur=0;
 const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:'smooth'})};
 deck.addEventListener('scroll',()=>{const i=Math.round(deck.scrollLeft/deck.clientWidth);if(i!==cur){cur=i;update()};document.getElementById('hint').style.opacity=deck.scrollLeft>20?0:1},{passive:true});
 function update(){bars.forEach((b,k)=>b.classList.toggle('on',k<=cur));
-  document.getElementById('nextBtn').textContent=cur===slides.length-1?'처음 ↺':'다음 ›';
+  document.getElementById('nextBtn').textContent=cur===slides.length-1?'↺':'›';
   slides.forEach((s,k)=>{const v=s.querySelector('video');if(!v)return;
     if(k===cur){v.play().catch(()=>{})}else{v.pause();v.currentTime=0}})}
 document.getElementById('nextBtn').onclick=e=>{e.preventDefault();go(cur===slides.length-1?0:cur+1)};
